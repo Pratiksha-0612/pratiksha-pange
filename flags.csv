@@ -1,0 +1,5 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S05,rh_pct,2025-03-07 12:10,2025-03-11 00:00,Relative humidity outside valid range (0-100%),exclude,451 invalid humidity readings found.
+S06,all,2025-03-24 10:10,2025-03-24 16:00,Conflicting duplicate records,exclude,36 timestamps have different measurements. Manual verification required.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,Identical duplicate records,correct,144 timestamps have identical records. Retain one copy.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,Missing timestamps,exclude,214 expected timestamps are missing.

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather Network Health Report</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 35px;
+    color: #222;
+    line-height: 1.4;
+}
+h1 { color: #174a70; }
+h2 { color: #174a70; font-size: 18px; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+th, td {
+    border: 1px solid #aaa;
+    padding: 8px;
+    text-align: left;
+}
+th { background: #e5eef5; }
+.recommendation {
+    background: #fff3d6;
+    padding: 12px;
+    border-left: 4px solid #d99b20;
+}
+</style>
+</head>
+<body>
+
+<h1>Weather Monitoring Network Health Report</h1>
+<p><b>Assessment period:</b> 1 March – 11 April 2025</p>
+<p><b>Network:</b> 8 volunteer-run weather stations</p>
+
+<h2>1. Executive Summary</h2>
+<p>
+The network provides useful weather observations, but some station data
+requires quality control before it is used for analysis. Four significant
+data-quality findings were identified across S05, S06 and S08.
+The remaining stations (S01, S02, S03, S04 and S07) can be retained
+provisionally, with some maintenance-related uncertainties.
+</p>
+
+<h2>2. Station Health Assessment</h2>
+<table>
+<tr>
+<th>Station</th>
+<th>Finding</th>
+<th>Recommended action</th>
+</tr>
+<tr>
+<td>S01</td>
+<td>No convincing solar data anomaly after panel cleaning.</td>
+<td>Keep data</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>Pressure calibration uncertainty after board replacement.</td>
+<td>Keep provisionally; inspect calibration</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>No confirmed persistent issue after shield cleaning.</td>
+<td>Keep data</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>No clear data-quality problem identified.</td>
+<td>Keep data</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>451 relative humidity readings exceeded 100%.</td>
+<td>Exclude RH channel from 7–11 March affected interval</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>36 timestamps contain conflicting duplicate measurements; GPS records also show inconsistent time alignment.</td>
+<td>Exclude affected records pending manual verification</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>Wind speed decreased after anemometer replacement.</td>
+<td>Keep provisionally; inspect instrument</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>Missing observations and an identical duplicate day.</td>
+<td>Exclude missing interval; deduplicate 5 April</td>
+</tr>
+</table>
+
+<h2>3. Data Reliability</h2>
+<p>
+S05 humidity measurements are physically invalid during the identified
+period and should not be used. S06 has conflicting observations and
+GPS timing inconsistencies following a battery replacement and logger
+reboot. S08 has a genuine data gap supported by both weather and GPS
+records. Its duplicate observations on 5 April are identical, so one
+copy should be retained.
+</p>
+<p>
+Other stations have no confirmed reason for automatic data exclusion.
+However, S02 pressure calibration and S07 wind sensor replacement
+should be considered when interpreting their measurements.
+</p>
+
+<h2>4. Technician Visit Recommendation</h2>
+<div class="recommendation">
+<b>Priority: S06 – South Hills Fire Station</b>
+<p>
+Send the technician to S06 first. The battery replacement and logger
+reboot on 24 March coincide with conflicting duplicate weather records
+and inconsistent GPS time alignment. The technician should check the
+logger clock, timezone, GPS synchronization, battery connection and
+stored raw records. The original data should be preserved until the
+correct time mapping is established.
+</p>
+</div>
+
+<h2>5. Overall Conclusion</h2>
+<p>
+The network is partially reliable. Most station data can be retained
+provisionally, while affected channels and intervals at S05, S06 and
+S08 require exclusion or correction. A priority inspection of S06
+will help determine whether its affected observations can be recovered.
+</p>
+
+</body>
+</html>
