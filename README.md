@@ -1,36 +1,74 @@
-# Ridgeline Schools Weather Network: 6-week data pack
+# Pratiksha Pange
 
-A small volunteer-run network of 8 automatic weather stations at schools, farms and community
-buildings across a mountain front. Each station has a data logger that records every 10 minutes and
-sends data over a mobile link. Each logger also has a GPS receiver that is meant to keep the clock
-right; the logger writes the GPS sentences it receives to a separate file.
+**Email:** 1272250056@mitwpu.edu.in
 
-The stations are maintained by volunteers. Nobody has checked this data carefully.
+**Assignment:** Aeron AI Research Engineer Intern – Weather Station Data Quality Assessment
 
-## Files
+**GitHub Repository:** https://github.com/Pratiksha-0612/pratiksha-pange
 
-| Path | What it is |
+**Screen Recording:** To be added after recording.
+
+## 1. Project Overview
+
+This project analyzes weather data collected from eight volunteer-run weather stations over a six-week period.
+
+The objective is to identify data-quality problems, detect unreliable measurements, and recommend suitable actions such as keeping, correcting, or excluding affected observations.
+
+## 2. Technologies Used
+
+- Python
+- Python CSV module
+- HTML
+- CSS
+- PowerShell
+- GitHub
+
+## 3. Project Files
+
+| File | Description |
 |---|---|
-| `stations.csv` | One row per station: id, name, lat/lon (decimal degrees, from the install sheet), elevation (m), install date, logging interval |
-| `data/Sxx.csv` | Logger records. One row per 10-minute interval, timestamped by the logger clock (meant to be UTC) |
-| `gps/Sxx.nmea` | `logger timestamp,NMEA sentence`, about one per hour. Standard NMEA 0183 `$GPRMC` and `$GPGGA` |
-| `maintenance_log.md` | Volunteers' notes, copied from a shared notebook |
+| `checker.py` | Python program for detecting data-quality issues. |
+| `flags.csv` | Output containing detected data-quality flags. |
+| `report.html` | Network health report for the coordinator. |
+| `DECISIONS.md` | Explanation of investigation findings and decisions. |
+| `README.md` | Project documentation. |
+| `ai_logs/` | Assignment-related AI conversation logs. |
 
-## Columns in `data/Sxx.csv`
+## 4. Data Quality Findings
 
-| Column | Unit | Notes |
+The checker identified four findings:
+
+| Station | Issue | Recommended Action |
 |---|---|---|
-| `timestamp_utc` | `YYYY-MM-DD HH:MM` | end of the 10-minute interval, logger clock |
-| `temp_c` | °C | air temperature, in a passive radiation shield |
-| `rh_pct` | % | relative humidity |
-| `pressure_hpa` | hPa | station (not sea-level) pressure |
-| `wind_kmh` | km/h | 10-minute mean wind speed |
-| `wind_dir_deg` | degrees | direction the wind blows from |
-| `rain_mm` | mm | rain in the interval, 0.2 mm tipping bucket |
-| `ghi_wm2` | W/m² | global horizontal irradiance |
+| S05 | 451 invalid relative humidity readings above 100%. | Exclude affected RH readings. |
+| S06 | 36 timestamps contain conflicting duplicate measurements. | Exclude affected records pending verification. |
+| S08 | 144 timestamps contain identical duplicate records. | Retain one copy of each record. |
+| S08 | 214 expected timestamps are missing. | Exclude the missing interval; do not interpolate. |
 
-## Licence and source
+## 5. How to Run the Program
 
-The weather values are based on ERA5 reanalysis (Copernicus Climate Change Service, via the
-Open-Meteo archive API, CC BY 4.0). Station names, people, hardware and notes are fictional.
-Use this pack only for this assignment.
+**Run command:**
+
+```bash
+python checker.py <dataset_folder>
+```
+
+Replace `<dataset_folder>` with the path to a dataset folder containing the expected `data` directory and station CSV files.
+
+For example, when the dataset is in the current project folder:
+
+```bash
+python checker.py .
+```
+
+The program generates `flags.csv` in the current working directory.
+
+## 6. Data Privacy
+
+The original weather dataset is not included in this public repository. The checker is designed to work with another dataset folder following the same expected structure.
+
+## 7. Conclusion
+
+The analysis identified data-quality concerns at S05, S06 and S08. S06 is recommended as the first priority for a technician visit because of conflicting weather records and GPS timing inconsistencies.
+
+The project demonstrates automated data-quality checking, investigation of sensor and timestamp issues, and evidence-based decisions about data reliability.
